@@ -87,4 +87,5 @@ Documentação dos entregáveis:
 - [`docs/documentacao-consolidada.pdf`](docs/documentacao-consolidada.pdf): PDF consolidado para entrega;
 - [`docs/arquitetura.md`](docs/arquitetura.md): desenho Mermaid e justificativa da arquitetura;
 - [`docs/relatorio-seguranca.md`](docs/relatorio-seguranca.md): relatório de segurança de dados;
-- [`docs/relatorio-saga.md`](docs/relatorio-saga.md): escolha, fluxo e justificativa da SAGA.
+- [`docs/relatorio-saga.md`](docs/relatorio-saga.md): escolha, fluxo e justificativa da SAGA;
+- [`docs/passo-a-passo-testes-swagger.md`](docs/passo-a-passo-testes-swagger.md): roteiro de testes manuais no Swagger.
