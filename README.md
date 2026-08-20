@@ -2,6 +2,10 @@
 
 API REST em Java 21 e Spring Boot para cadastro de compradores, estoque de veículos e fluxo completo de venda.
 
+**Aluno:** Antonio Augusto Gomes dos Santos  
+**RM:** 364965  
+**GitHub:** [github.com/antonioagsantos05/vehicle-sales-api-fase-5](https://github.com/antonioagsantos05/vehicle-sales-api-fase-5)
+
 ## Tecnologias
 
 - Java 21, Spring Boot 3, Spring Web e Bean Validation
