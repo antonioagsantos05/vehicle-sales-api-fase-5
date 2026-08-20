@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vehicles}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehicles}
+      POSTGRES_DB: ${POSTGRES_DB:-vehicles}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vehicles} -d ${POSTGRES_DB:-vehicles}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-jdbc:postgresql://db:5432/vehicles}
+      DATABASE_USER: ${POSTGRES_USER:-vehicles}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-vehicles}
+      RESERVATION_DURATION: ${RESERVATION_DURATION:-PT30M}
+      RESERVATION_EXPIRATION_DELAY: ${RESERVATION_EXPIRATION_DELAY:-60000}
+    ports: ["8080:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:

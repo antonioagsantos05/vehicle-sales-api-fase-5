@@ -1,0 +1,22 @@
+spring:
+  application.name: vehicles-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/vehicles}
+    username: ${DATABASE_USER:vehicles}
+    password: ${DATABASE_PASSWORD:vehicles}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  flyway.enabled: true
+server:
+  port: 8080
+  error.include-message: never
+springdoc:
+  swagger-ui.path: /swagger-ui.html
+  api-docs.path: /v3/api-docs
+management.endpoints.web.exposure.include: health,info
+app:
+  reservation:
+    duration: ${RESERVATION_DURATION:PT30M}
+    expiration-delay: ${RESERVATION_EXPIRATION_DELAY:60000}
